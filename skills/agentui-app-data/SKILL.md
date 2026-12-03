@@ -57,12 +57,26 @@ from** — staging and production have completely separate data.
 ## Row-level security
 
 ```bash
-agentui data security                       # current per-table rules
-agentui guide security                      # the full access vocabulary, generated live
+agentui data security                       # current per-table rules + each entity file's rls status
+agentui guide data-security                 # how to write rls, generated live
+agentui skills info entity-rls              # the full grammar
 ```
 
-Rules are **proposed, never changed** from the CLI. `suggest` prints a link that opens
-Data Security with the proposal filled in and an Accept button for the user:
+**The entity file is the rule.** Who can read, create, update or delete a table is the
+`"rls"` key in `entities/<Name>.json`. `agentui push` applies it to that environment
+only, a new table starts under it, and an invalid rule makes the table admin-only until
+it's fixed (`agentui validate` catches it first). Write it from `agentui skills info
+entity-rls`, not from memory. `data security` shows each file's rule as `applied`,
+`not applied yet`, `invalid` or "applies when the first record creates the table".
+
+If `data security` warns that **another app uses the same database**, this app's rules
+still apply, but only to this app's users. The other app reaches the same rows under
+its own rules. Tell the person, and suggest giving this app its own database. Under
+`--json` this is `entityRls.sharedWithApps` and `entityRls.sharedWarning` (CLI 0.19.0+
+prints it).
+
+For a table with no `rls` in its file, `suggest` prints a link that opens Data Security
+with a proposal filled in and an Accept button for the user:
 
 ```bash
 agentui data security suggest Invoice \
@@ -79,3 +93,18 @@ their own data with no error.
 
 Default to the tightest rule that still lets the app work, and tell the user in one line
 what the proposal would mean for each role before handing them the link.
+
+### What a table holds: `sensitivity`
+
+An entity file may say what its table holds, and the security check (`agentui security
+scan`) then trusts that instead of guessing from the field names:
+
+```json
+{ "name": "Product", "type": "object", "properties": { … }, "sensitivity": "public" }
+```
+
+`"public"` = anyone may read it (a catalog, a FAQ); `"internal"` = the team's own data;
+`"private"` = personal or confidential. Leave it out to keep the guess. Any other value is
+refused: `agentui validate` reports it as an error and `push` saves nothing. Set
+`"public"` only when the person says the data is meant for everyone. Details:
+`agentui skills info entity-rls`.

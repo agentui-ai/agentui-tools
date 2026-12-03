@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased
+
+- Needs CLI 0.19.0 for `agentui security` and `--publish-anyway`.
+- `agentui-app-data`: permissions are the `"rls"` key in each entity file, applied on
+  `push` (the section still said rules are only proposed). When `data security` warns
+  that another app uses the same database, the rules apply to this app's users only.
+- `agentui-app-data`: optional `"sensitivity": "public" | "internal" | "private"` in
+  `entities/<Name>.json` tells the security check what a table holds; any other value is
+  an error in `agentui validate` and is refused on push.
+- `agentui-ship-app`: two App Security settings, `securityHeaders` (who may show the app
+  inside their page) and `anonDailyCeiling` (daily built-in service calls from visitors
+  who aren't signed in), in their own `security` block of `project settings`. Findings
+  with `proof: "production"` come from real traffic and go first. The check now also
+  covers sign-in settings, backend function libraries and framing.
+
+- `agentui-ship-app`: App Security. `agentui security scan | fix | ignore` (scan exits 0
+  with `valid: false` when it finds problems), and what a `PUBLISH_BLOCKED` refusal of
+  push / deploy / build / env promote / settings set means: fix first; `--publish-anyway`
+  only on the person's explicit decision, never on the assistant's own. By default a risky
+  change goes live with `securityWarnings` and an owner notification; `PUBLISH_BLOCKED`
+  only when an Enterprise workspace turns on "Block risky changes to live apps".
+- `agentui-ship-app` / `agentui-platform`: the new `emails/` folder. Files named
+  `emails/<email>.<language>.html` replace an app's invite, password-reset and sign-in
+  code emails. `push` and `sync` handle them, and `validate` checks them locally.
+  Guide topic: `email-templates`.
+- `agentui-ship-app`: two new project settings, `googleLoginEnabled` and
+  `microsoftLoginEnabled` ("Continue with Google / Microsoft" for an app's own
+  users). They are switches, not code, and apply without a rebuild.
+
 ## 0.3.2
 
 - `agentui-ship-app`: the project's `public/` folder ships small text files

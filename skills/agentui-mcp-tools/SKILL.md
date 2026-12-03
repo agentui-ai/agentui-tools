@@ -106,8 +106,11 @@ What each field is for:
 - `output` — optional result schema.
 - `access` — an app access rule, e.g. `{ user_condition: { role: "admin" } }`. The tool
   is hidden from users who cannot use it.
-- `annotations` — `readOnlyHint`, `destructiveHint`, `idempotentHint`. Be honest: a
-  client decides whether to confirm with the human based on these.
+- `annotations` — `readOnlyHint`, `destructiveHint`, `idempotentHint`, and optional
+  `openWorldHint` (true when the tool reaches outside the app: sends email, calls a third
+  party). Be honest: a client decides whether to confirm with the human based on these,
+  and the ChatGPT directory sends a write tool with outside effects that claims
+  `openWorldHint: false` to manual review. Any other key fails `agentui validate`.
 - `run(args, ctx)` — `ctx` carries `invocationId`, `environment`, `catalogRevision`,
   `deadlineMs`, `env` (app env vars, service keys withheld), `integrations`, `apiKey`.
   Return JSON-serializable data.

@@ -73,6 +73,12 @@ agentui automation logs                 # last run, step by step
 `trigger incoming` shows the shape of the payload the first step receives — read it
 before writing step 001 rather than guessing.
 
+`trigger set` takes `cron "<expr>"`, `daily HH:MM`, `webhook`, `whatsapp` or `email`. An
+email trigger gets its own address (printed by `set`, shown again by `trigger list`):
+every email sent there runs the automation once. To route mail from a real inbox to it,
+the user sets up forwarding to that address in Gmail or Outlook, because the CLI can't do
+that. Anyone who knows the address can send to it, so check the sender in step 001.
+
 ## Before you write a step
 
 - `agentui guide automations` — the live playbook.
