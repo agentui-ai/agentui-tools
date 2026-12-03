@@ -69,8 +69,9 @@ do not re-sync.
 stays in sync with what the runtime actually enforces.
 
 **`validate --all` came back clean but a file is broken.** `--all` scans `components/`,
-`pages/`, `functions/` and `Layout.jsx` from disk — **not `mcp/`**, and not files outside
-those directories. Pass the paths explicitly: `agentui validate mcp/myTool.js`.
+`pages/`, `functions/`, `mcp/` (CLI 0.16.1+; older CLIs skip it) and `Layout.jsx` from
+disk — one level deep, so not nested files or other directories. Pass those paths
+explicitly: `agentui validate utils/format.js mcp/myTool.js`.
 
 ## Report it
 

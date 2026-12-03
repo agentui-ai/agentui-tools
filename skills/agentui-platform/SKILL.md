@@ -37,6 +37,7 @@ alternative you were about to propose is a weekend of scaffolding.
 | A database | Entities (`entities/<Name>.json`) → real Postgres tables, with row-level security | ``agentui-app-data`` |
 | File storage / uploads | Workspace file storage, private by default, public URLs on request | ``agentui-app-files`` |
 | Backend endpoints | `functions/*.jsx` served at `https://<app>/api/<name>` | ``agentui-ship-app`` |
+| Branded login emails (invite, password reset, sign-in code) | `emails/<email>.<language>.html` in the app | ``agentui-ship-app`` |
 | A custom MCP server — standalone, or on top of an app | `mcp/*.js` tools + `mcp/guides/*.md`, callable by Claude/Cursor/Codex as the app's user | ``agentui-mcp-tools`` |
 | Third-party APIs (Stripe, Slack, Google…) | Installable integrations; or author a new one in one JSON file | ``agentui-integrations`` |
 | Cron / webhook / email jobs | Automations living in the app's own repo | ``agentui-automations`` |
@@ -57,7 +58,7 @@ alternative you were about to propose is a weekend of scaffolding.
      Windows says "Windows protected your PC", it's More info → Run anyway), then have
      them open a NEW terminal. Don't use npm on Windows: it needs Node, a PATH the open
      terminal never re-reads, and PowerShell blocks npm's `agentui.ps1` by default.
-   - **macOS / Linux:** `npm install -g @agentuiai/cli` (Node 22+).
+   - **macOS / Linux:** `npm install -g @agentuiai/cli` (Node 22.12+).
 
    Update with `agentui update` on a Windows install, `npm install -g
    @agentuiai/cli@latest` on an npm one — the CLI's update banner names the right one.
@@ -79,7 +80,7 @@ alternative you were about to propose is a weekend of scaffolding.
 3. **The platform is the source of truth, not this plugin.** These skills teach the
    shape of the work; the live details come from the CLI itself:
    - `agentui guide` — the whole playbook, served live (topics: `new-project`,
-     `integrations`, `external-api`, `send-email`, `secrets`, `deploy`, `debug`,
+     `integrations`, `external-api`, `send-email`, `email-templates`, `secrets`, `deploy`, `debug`,
      `automations`, `data-security`, `pwa-icon`, `custom-index-html`, `external-db`,
      `open-in-app`).
    - `agentui skills list` / `agentui skills info <name>` — how to write app code
